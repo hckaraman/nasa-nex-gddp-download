@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nex-gddp"
+version = "0.1.0"
+description = "Download NASA NEX-GDDP-CMIP6 climate projection data by variable, model, scenario, year, and spatial extent."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = ["requests>=2.20"]
+
+[project.scripts]
+nex-gddp = "nex_gddp.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
